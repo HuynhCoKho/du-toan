@@ -2,7 +2,7 @@
 
 Ứng dụng tĩnh tiếng Việt. Mở bằng máy chủ HTTP (ví dụ `python -m http.server 8000`) hoặc trên GitHub Pages. Trình duyệt lưu bộ thông số gần nhất trên thiết bị.
 
-Khu đất có bốn cạnh mặc định: trên 44,16 m, phải 11,42 m, dưới 42,94 m và trái 11,64 m. Tổng chu vi là 110,16 m. Sơ đồ minh họa cập nhật nhãn khi sửa chiều dài.
+Khu đất có bốn cạnh mặc định: trên 44,16 m, phải 11,42 m, dưới 42,94 m và trái 11,64 m. Tổng chu vi là 110,16 m. Sơ đồ vẽ lại theo tỷ lệ khi sửa chiều dài. Đường chéo minh họa lấy trung điểm khoảng khả thi từ hai bất đẳng thức tam giác. Góc và hướng chỉ dùng để minh họa.
 
 - Diện tích xây = (chu vi − tổng chiều rộng cổng) × chiều cao − diện tích trụ và ô thoáng.
 - Gạch tính theo mô-đun mặt gạch cộng mạch vữa và số lớp. Vữa ước lượng từ thể tích thân tường trừ thể tích bao ngoài của viên gạch. Hai lớp dùng mô hình hai lớp song song có mạch giữa.

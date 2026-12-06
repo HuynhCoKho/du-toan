@@ -63,3 +63,22 @@ export function estimate(p) {
     .map(price => materialCost + days * price + p.extra);
   return {perimeter, area, thickness, mortar, materials, materialCost, days, totals};
 }
+export function parcelShape(p) {
+  const [a, b, c, d] = edges.map(key => p[key]);
+  const minDiagonal = Math.max(Math.abs(a - b), Math.abs(c - d));
+  const maxDiagonal = Math.min(a + b, c + d);
+  if (Math.min(a, b, c, d) <= 0 || minDiagonal >= maxDiagonal) return null;
+
+  const diagonal = (minDiagonal + maxDiagonal) / 2;
+  const corner = (near, far, side) => {
+    const x = (near ** 2 - far ** 2 + diagonal ** 2) / (2 * diagonal);
+    return [x, side * Math.sqrt(Math.max(0, near ** 2 - x ** 2))];
+  };
+  const topRight = corner(a, b, -1);
+  const bottomLeft = corner(d, c, 1);
+  const angle = -Math.PI / 12 - Math.atan2(topRight[1], topRight[0]);
+  const cos = Math.cos(angle);
+  const sin = Math.sin(angle);
+  return [[0, 0], topRight, [diagonal, 0], bottomLeft]
+    .map(([x, y]) => [x * cos - y * sin, x * sin + y * cos]);
+}

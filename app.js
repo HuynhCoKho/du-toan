@@ -1,4 +1,4 @@
-import {defaults, edges, estimate, groups} from './estimate.js';
+import {defaults, edges, estimate, groups, parcelShape} from './estimate.js?v=3';
 
 const form = document.querySelector('#inputs');
 const result = document.querySelector('#results');
@@ -33,10 +33,29 @@ form.innerHTML = groups.map(([heading, fields], index) => `
 
 function plot(p) {
   const canvas = document.querySelector('#plot');
-  canvas.setAttribute('aria-label', 'Khu đất với bốn cạnh lần lượt ' + edges.map(key => n(p[key])).join(', ') + ' mét');
   const ctx = canvas.getContext('2d');
-  ctx.clearRect(0,0,720,410);
-  const points = [[75,210],[592,63],[641,214],[124,366]];
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  const shape = parcelShape(p);
+  if (!shape) {
+    const message = 'Bốn cạnh không khép kín. Kiểm tra lại số đo.';
+    canvas.setAttribute('aria-label', message);
+    ctx.fillStyle = '#163c34';
+    ctx.font = '700 22px system-ui';
+    ctx.textAlign = 'center';
+    ctx.fillText(message, canvas.width / 2, canvas.height / 2);
+    return false;
+  }
+  canvas.setAttribute('aria-label', 'Khu đất với bốn cạnh lần lượt ' + edges.map(key => n(p[key])).join(', ') + ' mét');
+  const xs = shape.map(([x]) => x);
+  const ys = shape.map(([,y]) => y);
+  const minX = Math.min(...xs);
+  const minY = Math.min(...ys);
+  const width = Math.max(...xs) - minX;
+  const height = Math.max(...ys) - minY;
+  const scale = Math.min((canvas.width - 190) / width, (canvas.height - 105) / height);
+  const originX = (canvas.width - width * scale) / 2;
+  const originY = (canvas.height - height * scale) / 2 - 7;
+  const points = shape.map(([x,y]) => [originX + (x - minX) * scale, originY + (y - minY) * scale]);
   ctx.lineJoin = 'round';
   const polygon = (color, offset = 0) => {
     ctx.beginPath();
@@ -55,13 +74,15 @@ function plot(p) {
   polygon('#a5ddbe');
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
-  ctx.font = '700 22px system-ui';
-  ctx.fillStyle = '#163c34';
-  ctx.fillText('Khu đất',358,215);
-  const labels = [[330,111],[655,130],[393,311],[64,297]];
   ctx.font = '700 19px system-ui';
   edges.forEach((key,i) => {
-    const [x,y] = labels[i];
+    const [x1,y1] = points[i];
+    const [x2,y2] = points[(i + 1) % points.length];
+    const dx = x2 - x1;
+    const dy = y2 - y1;
+    const length = Math.hypot(dx, dy);
+    const x = (x1 + x2) / 2 + 34 * dy / length;
+    const y = (y1 + y2) / 2 - 34 * dx / length;
     const label = n(p[key]) + ' m';
     const width = ctx.measureText(label).width + 18;
     ctx.fillStyle = '#f6fffa';
@@ -71,6 +92,7 @@ function plot(p) {
     ctx.fillStyle = '#163c34';
     ctx.fillText(label,x,y);
   });
+  return true;
 }
 
 function update() {
@@ -81,9 +103,9 @@ function update() {
   }
   const p = Object.fromEntries([...new FormData(form)].map(([key, value]) => [key, Number(value)]));
   try {
+    if (!plot(p)) throw new Error('Bốn cạnh phải lớn hơn 0 và cạnh dài nhất phải ngắn hơn tổng ba cạnh còn lại.');
     const r = estimate(p);
     const [low, mid, high] = r.totals;
-    plot(p);
     result.innerHTML = `
       <div class="total"><span>Tổng ước tính</span><strong>${money(mid)}</strong>
       <span>${money(low)} – ${money(high)}</span></div>
@@ -109,5 +131,4 @@ document.querySelector('#reset').addEventListener('click', () => {
   Object.entries(defaults).forEach(([key,value]) => { form.elements.namedItem(key).value = value; });
   update();
 });
-plot(defaults);
 update();

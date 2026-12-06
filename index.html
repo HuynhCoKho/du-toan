@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#163c34">
+<title>Dự toán tường rào | Huỳnh Cỏ Khô</title>
+<link rel="stylesheet" href="style.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<header class="top"><span class="mark" aria-hidden="true">▦</span> Huỳnh Cỏ Khô <a href="#du-toan">Xem dự toán ↓</a></header>
+<main>
+<section class="hero" aria-labelledby="title">
+<div class="intro"><h1 id="title">Dự toán<br>tường rào</h1><p>Ước tính gạch, cát, đá, xi măng và tiền công từ kích thước thực tế của khu đất.</p><a class="button" href="#thong-so">Chỉnh thông số</a></div>
+<figure><canvas id="plot" width="720" height="410" role="img" aria-label="Sơ đồ minh họa hai thửa đất và sáu cạnh ngoài"></canvas><figcaption><span><i></i> Thửa 2 · 197 m²</span><span><i></i> Thửa 174 · 304,2 m²</span><small>Sơ đồ minh họa cạnh ngoài</small></figcaption></figure>
+</section>
+<div class="workspace">
+<section class="panel" id="thong-so"><h2>Thông số công trình</h2><p>Nhập số đo và đơn giá để cập nhật dự toán ngay.</p><form id="inputs"></form><button class="button secondary" type="button" id="reset">Khôi phục mặc định</button></section>
+<section class="panel result" id="du-toan"><h2>Bảng dự toán</h2><div id="results" aria-live="polite"></div>
+<details class="sources"><summary>Nguồn giá và phạm vi dự toán</summary>
+<p>Giá mặc định theo báo giá đại lý Cần Thơ tháng 6/2026, gồm VAT theo nguồn. Gạch lấy 1.700 đ/viên và xi măng 85.000 đ/bao 50 kg trong khoảng giá nguồn. Cát xây tô 360.000 đ/m³, cát bê tông 430.000 đ/m³, đá 1×2 860.000 đ/m³. <a href="https://viethomecantho.com/gia-vat-lieu-xay-dung-can-tho-2026">Bảng giá Việt Home</a></p>
+<p>Đơn giá công theo yêu cầu của anh, từ 500.000 đến 600.000 đ/ngày công. Năng suất và cấp phối là giả định có thể chỉnh theo báo giá thợ và hồ sơ thi công.</p>
+<p>Khối lượng bê tông mặc định 5,78 m³ là giả định minh họa. Nhập tổng bê tông móng, trụ và giằng theo thiết kế. Nhập diện tích trụ hoặc ô thoáng chiếm chỗ trong thân tường ở mục hình học. Dự toán chưa gồm đào đất, thép, ván khuôn, trát, sơn, cổng và vận chuyển. Có thể nhập chi phí bổ sung nếu đã có báo giá.</p>
+</details></section>
+</div>
+</main>
+<footer><a href="https://github.com/HuynhCoKho/du-toan">Mã nguồn trên GitHub</a></footer>
+</body></html>

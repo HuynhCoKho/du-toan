@@ -5,9 +5,23 @@ const result = document.querySelector('#results');
 const format = new Intl.NumberFormat('vi-VN', {maximumFractionDigits: 2});
 const n = value => format.format(value);
 const money = value => n(Math.round(value)) + ' đ';
-const storageKey = 'du-toan-tuong-rao-v1';
+const storageKey = 'du-toan-tuong-rao-v2';
 let saved = {};
-try { saved = JSON.parse(localStorage.getItem(storageKey)) || {}; } catch {}
+try {
+  const current = localStorage.getItem(storageKey);
+  if (current !== null) {
+    saved = JSON.parse(current) || {};
+  } else {
+    const previous = JSON.parse(localStorage.getItem('du-toan-tuong-rao-v1')) || {};
+    saved = {
+      ...previous,
+      top: (previous.a ?? 17) + (previous.b ?? 27.16),
+      right: previous.c,
+      bottom: (previous.d ?? 25.91) + (previous.e ?? 17.03),
+      left: previous.f,
+    };
+  }
+} catch {}
 
 form.innerHTML = groups.map(([heading, fields], index) => `
   <details ${index < 2 ? 'open' : ''}>
@@ -19,15 +33,14 @@ form.innerHTML = groups.map(([heading, fields], index) => `
 
 function plot(p) {
   const canvas = document.querySelector('#plot');
-  canvas.setAttribute('aria-label', 'Hai thửa đất với sáu cạnh ngoài lần lượt ' + edges.map(key => n(p[key])).join(', ') + ' mét');
+  canvas.setAttribute('aria-label', 'Khu đất với bốn cạnh lần lượt ' + edges.map(key => n(p[key])).join(', ') + ' mét');
   const ctx = canvas.getContext('2d');
   ctx.clearRect(0,0,720,410);
-  const points = [[75,210],[285,150],[592,63],[641,214],[340,301],[124,366]];
+  const points = [[75,210],[592,63],[641,214],[124,366]];
   ctx.lineJoin = 'round';
-  const polygon = (indices, color, offset = 0) => {
+  const polygon = (color, offset = 0) => {
     ctx.beginPath();
-    indices.forEach((index, i) => {
-      const [x,y] = points[index];
+    points.forEach(([x,y], i) => {
       if (i) ctx.lineTo(x,y+offset);
       else ctx.moveTo(x,y+offset);
     });
@@ -38,16 +51,14 @@ function plot(p) {
     ctx.lineWidth = 3;
     ctx.stroke();
   };
-  polygon([0,1,2,3,4,5], '#4a8b74', 13);
-  polygon([0,1,4,5], '#f4cb77');
-  polygon([1,2,3,4], '#a5ddbe');
+  polygon('#4a8b74', 13);
+  polygon('#a5ddbe');
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
   ctx.font = '700 22px system-ui';
   ctx.fillStyle = '#163c34';
-  ctx.fillText('Thửa 2',205,255);
-  ctx.fillText('Thửa 174',465,179);
-  const labels = [[170,158],[431,88],[651,135],[493,278],[237,354],[64,297]];
+  ctx.fillText('Khu đất',358,215);
+  const labels = [[330,111],[655,130],[393,311],[64,297]];
   ctx.font = '700 19px system-ui';
   edges.forEach((key,i) => {
     const [x,y] = labels[i];

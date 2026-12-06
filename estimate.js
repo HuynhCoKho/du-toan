@@ -1,8 +1,7 @@
 export const groups = [
   ['Kích thước khu đất', [
-    ['a','Cạnh trên thửa 2 · m',17], ['b','Cạnh trên thửa 174 · m',27.16],
-    ['c','Cạnh phải · m',11.42], ['d','Cạnh dưới thửa 174 · m',25.91],
-    ['e','Cạnh dưới thửa 2 · m',17.03], ['f','Cạnh trái · m',11.64],
+    ['top','Cạnh trên · m',44.16], ['right','Cạnh phải · m',11.42],
+    ['bottom','Cạnh dưới · m',42.94], ['left','Cạnh trái · m',11.64],
   ]],
   ['Hình học tường và bê tông', [
     ['gate','Tổng chiều rộng cổng · m',0], ['height','Chiều cao xây · m',1.8,0.01],
@@ -33,7 +32,7 @@ export const groups = [
 
 export const defaults = Object.fromEntries(groups.flatMap(([, fields]) =>
   fields.map(([key, , value]) => [key, value])));
-export const edges = ['a','b','c','d','e','f'];
+export const edges = ['top','right','bottom','left'];
 
 function roundUp(value, scale = 1) {
   return Math.max(0, Math.ceil(value * scale - 1e-9)) / scale;

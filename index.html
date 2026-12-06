@@ -4,12 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#163c34">
-<title>Dự toán tường rào | Huỳnh Cỏ Khô</title>
-<link rel="stylesheet" href="style.css">
+<title>Dự toán xây dựng | Huỳnh Cỏ Khô</title>
+<link rel="stylesheet" href="style.css?v=4">
 <script type="module" src="app.js?v=3"></script>
+<script type="module" src="house.js?v=1"></script>
 </head>
 <body>
-<header class="top"><span class="mark" aria-hidden="true">▦</span> Huỳnh Cỏ Khô <a href="#du-toan">Xem dự toán ↓</a></header>
+<header class="top"><span class="mark" aria-hidden="true">▦</span> Huỳnh Cỏ Khô <nav aria-label="Công cụ dự toán"><a href="#title">Tường rào</a><a href="#xay-nha">Xây nhà</a></nav></header>
 <main>
 <section class="hero" aria-labelledby="title">
 <div class="intro"><h1 id="title">Dự toán<br>tường rào</h1><p>Ước tính gạch, cát, đá, xi măng và tiền công từ kích thước thực tế của khu đất.</p><a class="button" href="#thong-so">Chỉnh thông số</a></div>
@@ -18,12 +19,53 @@
 <div class="workspace">
 <section class="panel" id="thong-so"><h2>Thông số công trình</h2><p>Nhập số đo và đơn giá để cập nhật dự toán ngay.</p><form id="inputs"></form><button class="button secondary" type="button" id="reset">Khôi phục mặc định</button></section>
 <section class="panel result" id="du-toan"><h2>Bảng dự toán</h2><div id="results" aria-live="polite"></div>
-<details class="sources"><summary>Nguồn giá và phạm vi dự toán</summary>
-<p>Giá mặc định theo báo giá đại lý Cần Thơ tháng 6/2026, gồm VAT theo nguồn. Gạch lấy 1.700 đ/viên và xi măng 85.000 đ/bao 50 kg trong khoảng giá nguồn. Cát xây tô 360.000 đ/m³, cát bê tông 430.000 đ/m³, đá 1×2 860.000 đ/m³. <a href="https://viethomecantho.com/gia-vat-lieu-xay-dung-can-tho-2026">Bảng giá Việt Home</a></p>
-<p>Đơn giá công theo yêu cầu của anh, từ 500.000 đến 600.000 đ/ngày công. Năng suất và cấp phối là giả định có thể chỉnh theo báo giá thợ và hồ sơ thi công.</p>
-<p>Khối lượng bê tông mặc định 5,78 m³ là giả định minh họa. Nhập tổng bê tông móng, trụ và giằng theo thiết kế. Nhập diện tích trụ hoặc ô thoáng chiếm chỗ trong thân tường ở mục hình học. Dự toán chưa gồm đào đất, thép, ván khuôn, trát, sơn, cổng và vận chuyển. Có thể nhập chi phí bổ sung nếu đã có báo giá.</p>
+<details class="sources"><summary>Phạm vi dự toán tường rào</summary>
+<p>Khối lượng bê tông mặc định 5,78 m³. Chỉnh theo tổng khối lượng móng, trụ và giằng. Nhập diện tích trụ hoặc ô thoáng chiếm chỗ trong thân tường ở mục hình học.</p>
+<p>Dự toán chưa gồm đào đất, thép, ván khuôn, trát, sơn, cổng và vận chuyển. Nhập các khoản này vào chi phí bổ sung nếu có.</p>
 </details></section>
 </div>
+<section id="xay-nha" aria-labelledby="house-title">
+  <div class="house-heading"><h2 id="house-title">Dự toán xây nhà</h2>
+    <div id="house-presets" class="preset-buttons" aria-label="Mẫu nhập nhanh">
+      <button class="button" type="button" data-preset="single">Nhà cấp 4</button>
+      <button class="button" type="button" data-preset="townhouse">Nhà 2 tầng</button>
+      <button class="button" type="button" data-preset="three">Nhà 3 tầng</button>
+    </div>
+  </div>
+  <div class="workspace">
+    <section class="panel"><h3>Thông số nhà</h3>
+      <form id="house-inputs">
+        <div class="fields house-fields">
+          <label>Số tầng gồm tầng trệt<input name="stories" type="number" min="1" max="8" required></label>
+          <label>Cách xác định diện tích<select name="mode"><option value="fixed">Nhập kích thước nhà</option><option value="auto">Gợi ý theo số phòng</option></select></label>
+          <label>Ngang xây dựng · m<input name="width" type="number" min="0.1" max="100" step="any" required></label>
+          <label>Dài xây dựng · m<input name="depth" type="number" min="0.1" max="100" step="any" required></label>
+        </div>
+        <div id="house-floors"></div>
+        <details><summary>Diện tích mỗi phòng và phần dùng chung</summary>
+          <div id="house-room-sizes" class="fields"></div>
+          <div class="fields"><label>Tường, thang và lối đi · % diện tích phòng<input name="circulation" type="number" min="0" max="100" step="any" required></label></div>
+        </details>
+        <details><summary>Móng, mái và đơn giá</summary>
+          <div class="fields">
+            <label>Móng · % diện tích sàn<input name="foundation" type="number" min="0" max="300" step="any" required></label>
+            <label>Mái · % diện tích sàn<input name="roof" type="number" min="0" max="300" step="any" required></label>
+            <label class="wide">Gói thi công<select name="scope"><option value="full">Xây trọn gói</option><option value="rough">Phần thô và nhân công hoàn thiện</option></select></label>
+            <label>Đơn giá thấp · đ/m²<input name="low" type="number" min="0" max="100000000" required></label>
+            <label>Đơn giá cao · đ/m²<input name="high" type="number" min="0" max="100000000" required></label>
+            <label>Dự phòng · %<input name="contingency" type="number" min="0" max="100" step="any" required></label>
+            <label>Chi phí ngoài gói · đ<input name="extra" type="number" min="0" max="1000000000000" required></label>
+          </div>
+        </details>
+      </form>
+    </section>
+    <section class="panel"><h3>Ngân sách xây dựng</h3>
+      <div id="house-results" aria-live="polite"></div>
+      <p>Diện tích tính giá = tổng sàn + móng quy đổi + mái quy đổi. Mô hình dùng cùng diện tích cho các tầng. Nhập riêng chi phí ngoài gói, chẳng hạn nội thất rời hoặc tầng hầm, nếu có.</p>
+      <div class="plan-heading"><h3>Phân bổ diện tích</h3><select id="house-floor-view" aria-label="Chọn tầng để xem diện tích"></select></div>
+      <div id="house-plan"></div>
+    </section>
+  </div>
+</section>
 </main>
-<footer><a href="https://github.com/HuynhCoKho/du-toan">Mã nguồn trên GitHub</a></footer>
 </body></html>

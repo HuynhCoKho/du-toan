@@ -11,3 +11,6 @@ Khu đất có bốn cạnh mặc định: trên 44,16 m, phải 11,42 m, dướ
 - Bê tông, cấp phối, năng suất và kích thước thân tường mặc định là giả định để dự toán sơ bộ. Giá tham khảo và phạm vi tính ghi trong ứng dụng.
 
 Ảnh nền thuộc kho [HuynhCoKho/kho-anh](https://github.com/HuynhCoKho/kho-anh).
+## Dự toán xây nhà
+
+Nhập phòng theo từng tầng. Sàn gợi ý là diện tích lớn nhất cần cho các tầng, đã cộng hệ số dùng chung và làm tròn lên. Chế độ kích thước dùng ngang nhân dài. Diện tích tính giá cộng tổng sàn, móng quy đổi và mái quy đổi. Ngân sách dùng dải đơn giá tự chỉnh, chi phí ngoài gói và dự phòng.
